@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing — PixelAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-indigo': '#6366F1',
+        'surface': '#0B0D12',
+        'surface-container-low': '#12151D',
+        'surface-container': '#181C27',
+        'surface-container-high': '#202636',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2E1065',
+        'on-primary-container': '#DDD6FE',
+        'secondary': '#4F46E5',
+        'on-secondary': '#FFFFFF',
+        'outline': '#4B5563',
+        'outline-variant': '#292E3B',
+        'success': '#10B981',
+        'on-success': '#0B0D12',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0D12',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-outline-variant bg-surface-container-low p-gutter-md lg:static lg:flex">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="flex h-8 w-8 items-center justify-center rounded bg-gradient-to-br from-primary to-secondary text-on-primary">
+            <i data-lucide="sparkles" class="h-4 w-4" aria-hidden="true"></i>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PixelAI</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Workspace">
+          <a href="../dashboard/UserDashboard.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="layout-dashboard" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Overview</span>
+          </a>
+          <a href="../bg-remover/BackgroundRemover.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="eraser" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Background Remover</span>
+          </a>
+          <a href="../resizer/ImageResizer.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="scaling" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Resizer</span>
+          </a>
+          <a href="../compressor/ImageCompressor.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="file-archive" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Compressor</span>
+          </a>
+          <a href="../filters/ImageFilters.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Filters</span>
+          </a>
+          <a href="../converter/FormatConverter.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="arrow-left-right" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Format Converter</span>
+          </a>
+          <div class="my-2 border-t border-outline-variant"></div>
+          <a href="../my-images/MyImages.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="images" class="h-4 w-4" aria-hidden="true"></i>
+            <span>My Images</span>
+          </a>
+          <a href="../pricing/Pricing.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2 font-label text-label-lg text-on-primary-container">
+            <i data-lucide="credit-card" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i>
+            <span>Pricing</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-container p-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full object-cover">
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-label text-label-md text-on-surface">Alex Rivera</p>
+          <p class="truncate font-body text-body-sm text-on-surface-variant">Pro Plan · 1,240 cr</p>
+        </div>
+        <a href="../auth/Authentication.html" aria-label="Sign out" class="text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex flex-1 flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface/95 px-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface lg:hidden">
+            <i data-lucide="menu" class="h-4 w-4" aria-hidden="true"></i>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Pricing Plans</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative hidden sm:block w-64">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">
+              <i data-lucide="search" class="h-4 w-4"></i>
+            </span>
+            <input type="search" placeholder="Search tools or projects..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-brand-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="h-4 w-4" aria-hidden="true"></i>
+            <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full border border-outline-variant object-cover">
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-xl max-w-6xl w-full mx-auto">
+        <div class="flex flex-col items-center text-center gap-gutter-md pt-gutter-sm">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Upgrade your AI creative studio</h2>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-xl" data-design-text-token="body-lg">Scale your monthly AI credits, unlock priority GPU processing, and store more high-resolution assets.</p>
+
+          <!-- Billing Cycle Toggle -->
+          <div class="inline-flex items-center gap-1 rounded-full border border-outline-variant bg-surface-container-low p-1">
+            <button id="bill-monthly" type="button" class="rounded-full bg-surface-container-high px-4 py-1.5 font-label text-label-md text-on-surface">Monthly</button>
+            <button id="bill-annual" type="button" class="rounded-full px-4 py-1.5 font-label text-label-md text-on-surface-variant hover:text-on-surface">Annual (Save 20%)</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Free -->
+          <article class="flex h-full flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-container p-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Free</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Limited credits for casual edits</p>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-headline text-headline-lg text-on-surface tabular-nums">$0</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-3 border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Limited image processing credits (25/mo)</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Basic image editing</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Standard processing</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-btn w-full rounded border border-outline-variant bg-surface-container-low py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-container-high">Get Started</button>
+          </article>
+
+          <!-- Pro (Recommended) -->
+          <article class="relative flex h-full flex-col justify-between gap-gutter-lg rounded-md border-2 border-brand-violet bg-surface-container p-gutter-lg">
+            <span class="absolute -top-3 right-6 rounded-full bg-gradient-to-r from-primary to-secondary px-3 py-0.5 font-label text-label-sm text-on-primary">Recommended</span>
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Pro</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Best for creators &amp; ecommerce</p>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span id="price-pro" class="font-headline text-headline-lg text-on-surface tabular-nums">$19</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-3 border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface"><i data-lucide="check" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i> Higher monthly credits (1,500/mo)</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface"><i data-lucide="check" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i> AI background removal</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface"><i data-lucide="check" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i> Advanced image editing</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface"><i data-lucide="check" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i> Priority processing</li>
+              </ul>
+            </div>
+            <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="plan-btn w-full rounded bg-gradient-to-r from-primary to-secondary py-2.5 font-label text-label-lg text-on-primary hover:opacity-90">Get Started</button>
+          </article>
+
+          <!-- Premium -->
+          <article class="flex h-full flex-col justify-between gap-gutter-lg rounded-md border border-outline-variant bg-surface-container p-gutter-lg">
+            <div class="flex flex-col gap-gutter-md">
+              <div>
+                <h3 class="font-title text-title-lg text-on-surface">Premium</h3>
+                <p class="font-body text-body-sm text-on-surface-variant mt-1">Maximum scale for teams &amp; studios</p>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span id="price-premium" class="font-headline text-headline-lg text-on-surface tabular-nums">$49</span>
+                <span class="font-body text-body-sm text-on-surface-variant">/ month</span>
+              </div>
+              <ul class="flex flex-col gap-3 border-t border-outline-variant pt-gutter-md">
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Maximum monthly credits (5,000/mo)</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> All editing features</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Higher usage limits</li>
+                <li class="flex items-center gap-2.5 font-body text-body-md text-on-surface-variant"><i data-lucide="check" class="h-4 w-4 text-success" aria-hidden="true"></i> Priority support</li>
+              </ul>
+            </div>
+            <button type="button" class="plan-btn w-full rounded border border-outline-variant bg-surface-container-low py-2.5 font-label text-label-lg text-on-surface hover:bg-surface-container-high">Get Started</button>
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 rounded-md border border-outline-variant bg-surface-container-high px-4 py-3 text-on-surface shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-success" aria-hidden="true"></i>
+    <span id="toast-msg" class="font-label text-label-md">Plan selected.</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      const bMonth = document.getElementById('bill-monthly');
+      const bAnn = document.getElementById('bill-annual');
+      const pPro = document.getElementById('price-pro');
+      const pPrem = document.getElementById('price-premium');
+
+      bMonth.addEventListener('click', () => {
+        bMonth.classList.add('bg-surface-container-high', 'text-on-surface');
+        bAnn.classList.remove('bg-surface-container-high', 'text-on-surface');
+        pPro.textContent = '$19';
+        pPrem.textContent = '$49';
+      });
+
+      bAnn.addEventListener('click', () => {
+        bAnn.classList.add('bg-surface-container-high', 'text-on-surface');
+        bMonth.classList.remove('bg-surface-container-high', 'text-on-surface');
+        pPro.textContent = '$15';
+        pPrem.textContent = '$39';
+      });
+
+      document.querySelectorAll('.plan-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const toast = document.getElementById('toast');
+          document.getElementById('toast-msg').textContent = 'Subscription checkout opened.';
+          toast.classList.remove('hidden');
+          toast.classList.add('flex');
+          setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2800);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>

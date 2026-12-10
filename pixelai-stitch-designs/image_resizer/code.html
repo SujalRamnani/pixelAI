@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Resizer — PixelAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-indigo': '#6366F1',
+        'surface': '#0B0D12',
+        'surface-container-low': '#12151D',
+        'surface-container': '#181C27',
+        'surface-container-high': '#202636',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2E1065',
+        'on-primary-container': '#DDD6FE',
+        'secondary': '#4F46E5',
+        'on-secondary': '#FFFFFF',
+        'outline': '#4B5563',
+        'outline-variant': '#292E3B',
+        'success': '#10B981',
+        'on-success': '#0B0D12',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0D12',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-outline-variant bg-surface-container-low p-gutter-md lg:static lg:flex">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="flex h-8 w-8 items-center justify-center rounded bg-gradient-to-br from-primary to-secondary text-on-primary">
+            <i data-lucide="sparkles" class="h-4 w-4" aria-hidden="true"></i>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PixelAI</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Workspace">
+          <a href="../dashboard/UserDashboard.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="layout-dashboard" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Overview</span>
+          </a>
+          <a href="../bg-remover/BackgroundRemover.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="eraser" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Background Remover</span>
+          </a>
+          <a href="../resizer/ImageResizer.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2 font-label text-label-lg text-on-primary-container">
+            <i data-lucide="scaling" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i>
+            <span>Image Resizer</span>
+          </a>
+          <a href="../compressor/ImageCompressor.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="file-archive" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Compressor</span>
+          </a>
+          <a href="../filters/ImageFilters.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Filters</span>
+          </a>
+          <a href="../converter/FormatConverter.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="arrow-left-right" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Format Converter</span>
+          </a>
+          <div class="my-2 border-t border-outline-variant"></div>
+          <a href="../my-images/MyImages.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="images" class="h-4 w-4" aria-hidden="true"></i>
+            <span>My Images</span>
+          </a>
+          <a href="../pricing/Pricing.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Pricing</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-container p-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full object-cover">
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-label text-label-md text-on-surface">Alex Rivera</p>
+          <p class="truncate font-body text-body-sm text-on-surface-variant">Pro Plan · 1,240 cr</p>
+        </div>
+        <a href="../auth/Authentication.html" aria-label="Sign out" class="text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex flex-1 flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface/95 px-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface lg:hidden">
+            <i data-lucide="menu" class="h-4 w-4" aria-hidden="true"></i>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Image Resizer</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative hidden sm:block w-64">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">
+              <i data-lucide="search" class="h-4 w-4"></i>
+            </span>
+            <input type="search" placeholder="Search tools or projects..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-brand-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="h-4 w-4" aria-hidden="true"></i>
+            <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full border border-outline-variant object-cover">
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Image Resizer</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Resize assets to exact pixel dimensions or social platform presets.</p>
+          </div>
+          <button id="btn-download-resized" type="button" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center gap-2 rounded border border-outline-variant bg-surface-container px-4 py-2 text-on-surface hover:bg-surface-container-high">
+            <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Image</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Preview Canvas -->
+          <div class="lg:col-span-8 rounded-lg border border-outline-variant bg-surface-container p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface tabular-nums">studio_headphones.jpg</span>
+              <span id="dim-readout" class="rounded bg-primary-container px-2.5 py-1 font-mono text-mono-sm text-on-primary-container tabular-nums">Target: 1080 × 1080 px</span>
+            </div>
+            <div class="flex min-h-[380px] items-center justify-center rounded-md bg-surface-container-low p-gutter-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxf6hwNf63k27U4S2qXuuFYqHH4kQH34SQAs_T_yhiNaoNAxiZMqVMhjE594keAFAQ6j-qMeDqN37f-DL2T8Qnpexs7i5X8zX3AyoIRQblGKsGcY9-yfJskA9TthLa3MU0nMBRuvjD5BuS-O7OZ44uyPRY0z-w4XYDJkJ_MQPvbi2ot8i6xmMAarvt6Rm1mqXpX5MrkxsifXn3nJuLEyqiMUNcUSAe_Lxb-KTYC3H1qY47aLcGVcokIEmnsh6_mVw" alt="Headphones product preview" class="max-h-[400px] w-auto rounded-md border border-outline-variant object-cover shadow-lg">
+            </div>
+            <div class="flex items-center justify-between text-on-surface-variant">
+              <span class="font-body text-body-sm">Original: <span class="font-mono tabular-nums">2400 × 1800 px</span></span>
+              <button type="button" onclick="document.getElementById(&#39;resizer-upload&#39;).click()" class="font-label text-label-md text-on-primary-container hover:underline">Replace image</button>
+              <input id="resizer-upload" type="file" accept="image/*" class="hidden">
+            </div>
+          </div>
+
+          <!-- Right Inspector -->
+          <div class="lg:col-span-4 rounded-md border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-lg">
+            <div>
+              <h3 class="font-title text-title-md text-on-surface mb-gutter-sm" data-design-text-token="title-md">Preset Dimensions</h3>
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button type="button" data-w="1080" data-h="1080" class="preset-btn flex flex-col items-start rounded border border-brand-violet bg-primary-container/40 p-3 text-left transition-colors">
+                  <span class="font-label text-label-md text-on-surface">Instagram Post</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1080 × 1080</span>
+                </button>
+                <button type="button" data-w="1080" data-h="1920" class="preset-btn flex flex-col items-start rounded border border-outline-variant bg-surface-container-low p-3 text-left transition-colors hover:border-brand-violet">
+                  <span class="font-label text-label-md text-on-surface">Instagram Story</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1080 × 1920</span>
+                </button>
+                <button type="button" data-w="1280" data-h="720" class="preset-btn flex flex-col items-start rounded border border-outline-variant bg-surface-container-low p-3 text-left transition-colors hover:border-brand-violet">
+                  <span class="font-label text-label-md text-on-surface">YouTube Thumb</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1280 × 720</span>
+                </button>
+                <button type="button" data-w="1920" data-h="1080" class="preset-btn flex flex-col items-start rounded border border-outline-variant bg-surface-container-low p-3 text-left transition-colors hover:border-brand-violet">
+                  <span class="font-label text-label-md text-on-surface">Custom</span>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums">1920 × 1080</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Width (px)</span>
+                  <input id="input-width" type="number" value="1080" class="w-full rounded border border-outline-variant bg-surface-container-low px-3 py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-brand-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+                <label class="flex flex-col gap-1.5">
+                  <span class="font-label text-label-md text-on-surface-variant">Height (px)</span>
+                  <input id="input-height" type="number" value="1080" class="w-full rounded border border-outline-variant bg-surface-container-low px-3 py-2 font-mono text-mono-md text-on-surface tabular-nums focus:border-brand-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                </label>
+              </div>
+
+              <label class="flex items-center justify-between cursor-pointer rounded border border-outline-variant bg-surface-container-low px-3.5 py-2.5">
+                <span class="font-label text-label-md text-on-surface">Maintain Aspect Ratio</span>
+                <input id="lock-ratio" type="checkbox" checked class="h-4 w-4 rounded border-outline-variant bg-surface text-brand-violet focus:ring-brand-violet">
+              </label>
+
+              <button id="btn-resize" type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex w-full items-center justify-center gap-2 rounded bg-gradient-to-r from-primary to-secondary px-5 py-2.5 text-on-primary hover:opacity-90">
+                <i data-lucide="scaling" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Resize Image</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 rounded-md border border-outline-variant bg-surface-container-high px-4 py-3 text-on-surface shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-success" aria-hidden="true"></i>
+    <span id="toast-msg" class="font-label text-label-md">Image resized.</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      const wInput = document.getElementById('input-width');
+      const hInput = document.getElementById('input-height');
+      const readout = document.getElementById('dim-readout');
+      const updateReadout = () => {
+        readout.textContent = `Target: ${wInput.value} × ${hInput.value} px`;
+      };
+
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.preset-btn').forEach((b) => {
+            b.classList.remove('border-brand-violet', 'bg-primary-container/40');
+            b.classList.add('border-outline-variant', 'bg-surface-container-low');
+          });
+          btn.classList.remove('border-outline-variant', 'bg-surface-container-low');
+          btn.classList.add('border-brand-violet', 'bg-primary-container/40');
+          wInput.value = btn.dataset.w;
+          hInput.value = btn.dataset.h;
+          updateReadout();
+        });
+      });
+
+      wInput.addEventListener('input', updateReadout);
+      hInput.addEventListener('input', updateReadout);
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => {
+          toast.classList.add('hidden');
+          toast.classList.remove('flex');
+        }, 2800);
+      };
+
+      document.getElementById('btn-resize').addEventListener('click', () => showToast(`Resized to ${wInput.value} × ${hInput.value} px.`));
+      document.getElementById('btn-download-resized').addEventListener('click', () => showToast(`Downloaded resized image (${wInput.value} × ${hInput.value}).`));
+    });
+  </script>
+
+
+</body></html>

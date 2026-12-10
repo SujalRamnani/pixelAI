@@ -1,0 +1,356 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Filters — PixelAI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-violet': '#8B5CF6',
+        'brand-indigo': '#6366F1',
+        'surface': '#0B0D12',
+        'surface-container-low': '#12151D',
+        'surface-container': '#181C27',
+        'surface-container-high': '#202636',
+        'on-surface': '#FFFFFF',
+        'on-surface-variant': '#9CA3AF',
+        'primary': '#7C3AED',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#2E1065',
+        'on-primary-container': '#DDD6FE',
+        'secondary': '#4F46E5',
+        'on-secondary': '#FFFFFF',
+        'outline': '#4B5563',
+        'outline-variant': '#292E3B',
+        'success': '#10B981',
+        'on-success': '#0B0D12',
+        'warning': '#F59E0B',
+        'on-warning': '#0B0D12',
+        'error': '#EF4444',
+        'on-error': '#1C1C1C',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.7px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '14px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] antialiased" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <div class="flex min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Sidebar -->
+    <aside id="app-sidebar" class="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col justify-between border-r border-outline-variant bg-surface-container-low p-gutter-md lg:static lg:flex">
+      <div class="flex flex-col gap-gutter-lg">
+        <a href="../landing/LandingPage.html" class="flex items-center gap-2.5 px-2 pt-1">
+          <div class="flex h-8 w-8 items-center justify-center rounded bg-gradient-to-br from-primary to-secondary text-on-primary">
+            <i data-lucide="sparkles" class="h-4 w-4" aria-hidden="true"></i>
+          </div>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">PixelAI</span>
+        </a>
+
+        <nav class="flex flex-col gap-1" aria-label="Workspace">
+          <a href="../dashboard/UserDashboard.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="layout-dashboard" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Overview</span>
+          </a>
+          <a href="../bg-remover/BackgroundRemover.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="eraser" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Background Remover</span>
+          </a>
+          <a href="../resizer/ImageResizer.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="scaling" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Resizer</span>
+          </a>
+          <a href="../compressor/ImageCompressor.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="file-archive" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Image Compressor</span>
+          </a>
+          <a href="../filters/ImageFilters.html" aria-current="page" class="flex items-center gap-3 rounded bg-primary-container px-3 py-2 font-label text-label-lg text-on-primary-container">
+            <i data-lucide="sliders-horizontal" class="h-4 w-4 text-brand-violet" aria-hidden="true"></i>
+            <span>Image Filters</span>
+          </a>
+          <a href="../converter/FormatConverter.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="arrow-left-right" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Format Converter</span>
+          </a>
+          <div class="my-2 border-t border-outline-variant"></div>
+          <a href="../my-images/MyImages.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="images" class="h-4 w-4" aria-hidden="true"></i>
+            <span>My Images</span>
+          </a>
+          <a href="../pricing/Pricing.html" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="credit-card" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Pricing</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 rounded px-3 py-2 font-label text-label-lg text-on-surface-variant transition-colors duration-state-change hover:bg-surface-container hover:text-on-surface">
+            <i data-lucide="settings" class="h-4 w-4" aria-hidden="true"></i>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3 rounded-md border border-outline-variant bg-surface-container p-2.5">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full object-cover">
+        <div class="min-w-0 flex-1">
+          <p class="truncate font-label text-label-md text-on-surface">Alex Rivera</p>
+          <p class="truncate font-body text-body-sm text-on-surface-variant">Pro Plan · 1,240 cr</p>
+        </div>
+        <a href="../auth/Authentication.html" aria-label="Sign out" class="text-on-surface-variant hover:text-on-surface">
+          <i data-lucide="log-out" class="h-4 w-4" aria-hidden="true"></i>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="flex flex-1 flex-col min-w-0">
+      <header class="sticky top-0 z-30 flex h-16 items-center justify-between gap-gutter-md border-b border-outline-variant bg-surface/95 px-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <button id="sidebar-toggle" type="button" aria-label="Toggle navigation" class="inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface lg:hidden">
+            <i data-lucide="menu" class="h-4 w-4" aria-hidden="true"></i>
+          </button>
+          <h1 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Image Filters</h1>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative hidden sm:block w-64">
+            <span class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant" aria-hidden="true">
+              <i data-lucide="search" class="h-4 w-4"></i>
+            </span>
+            <input type="search" placeholder="Search tools or projects..." class="w-full rounded border border-outline-variant bg-surface-container-low pl-9 pr-3 py-1.5 font-body text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-brand-violet focus:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+          </div>
+          <button type="button" aria-label="Notifications" class="relative inline-flex h-9 w-9 items-center justify-center rounded border border-outline-variant bg-surface-container text-on-surface-variant hover:text-on-surface">
+            <i data-lucide="bell" class="h-4 w-4" aria-hidden="true"></i>
+            <span class="absolute right-2 top-2 h-1.5 w-1.5 rounded-full bg-brand-violet"></span>
+          </button>
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBXoOyFqH8mI0nzLmsgEli5MLp6Zq27lWMSC8Sv6MeoWJUMONbKv-yN6ZKCclJxY5dNFRTdpPedrHDvCJrZ5_p4I2Ic-B38uTPRqZIL_GA7lFcCMm5-9NJiRSFKCnryhIzc4ppPulonaTlIWNoJOQ7cAp_tr68wxZv76X2ONxL6Jv-P600eZOJppJEBPAVkabtwYEbkWgAzIFnZMpBNP2FSlHJ0fKWYMF9FEgfZxXynuUMqEafX62ADFtU" alt="Alex Rivera" class="h-9 w-9 rounded-full border border-outline-variant object-cover">
+        </div>
+      </header>
+
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+          <!-- Large Center Image Preview -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-md rounded-lg border border-outline-variant bg-surface-container p-gutter-md">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+              <span class="font-mono text-mono-md text-on-surface">summer_lookbook_04.jpg</span>
+              <span id="active-preset-badge" class="rounded-full bg-primary-container px-2.5 py-0.5 font-label text-label-sm text-on-primary-container">Original</span>
+            </div>
+
+            <div class="flex min-h-[420px] items-center justify-center overflow-hidden rounded-md bg-surface-container-low p-gutter-md">
+              <img id="filter-preview" src="https://lh3.googleusercontent.com/aida/ALJJyrClU3ZBCWvf2HBpnIBhYDfrCTiQcBQG2YhkyA-l8E85pl2WYKAydOKC7vpUFre_vhV89r8RgMexbc8nLYF82cKyqxh_0Vw_5I0iJ8x6Rg2b73yXw564VNwMNuRK_pY8I7zVXKYso3_DldNRzBy8t42oOuEM2BmQiw4aIYib7woAPTeT9cHYWc5HhWFT8NHp0qUJeHzZy6-7s2E9K8H7jjLbPpmL_nyFxjDo2HILGa_e5JmJ1-EMD2TzrErUMl3CLsc" alt="Portrait preview for color filtering" class="max-h-[460px] w-auto rounded-md object-cover transition-all duration-state-change">
+            </div>
+
+            <!-- Filter Presets Strip -->
+            <div>
+              <span class="font-label text-label-md text-on-surface-variant mb-2 block">Filter Presets</span>
+              <div class="grid grid-cols-3 sm:grid-cols-6 gap-gutter-sm">
+                <button type="button" data-preset="Original" data-b="100" data-c="100" data-s="100" data-g="0" data-sep="0" class="preset-chip rounded border border-brand-violet bg-primary-container/40 py-2 font-label text-label-md text-on-surface">Original</button>
+                <button type="button" data-preset="Grayscale" data-b="105" data-c="115" data-s="0" data-g="100" data-sep="0" class="preset-chip rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface">Grayscale</button>
+                <button type="button" data-preset="Vintage" data-b="102" data-c="95" data-s="80" data-g="0" data-sep="45" class="preset-chip rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface">Vintage</button>
+                <button type="button" data-preset="Warm" data-b="106" data-c="105" data-s="125" data-g="0" data-sep="20" class="preset-chip rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface">Warm</button>
+                <button type="button" data-preset="Cool" data-b="100" data-c="112" data-s="90" data-g="0" data-sep="0" class="preset-chip rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface">Cool</button>
+                <button type="button" data-preset="Cinematic" data-b="96" data-c="130" data-s="115" data-g="0" data-sep="10" class="preset-chip rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-md text-on-surface-variant hover:text-on-surface">Cinematic</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Sidebar Editing Controls -->
+          <div class="lg:col-span-4 rounded-md border border-outline-variant bg-surface-container p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Adjustments</h2>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between">
+                <span class="font-label text-label-md text-on-surface">Brightness</span>
+                <span id="val-brightness" class="font-mono text-mono-sm text-on-primary-container tabular-nums">100%</span>
+              </div>
+              <input id="sl-brightness" type="range" min="50" max="150" value="100" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-container-high accent-brand-violet">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between">
+                <span class="font-label text-label-md text-on-surface">Contrast</span>
+                <span id="val-contrast" class="font-mono text-mono-sm text-on-primary-container tabular-nums">100%</span>
+              </div>
+              <input id="sl-contrast" type="range" min="50" max="160" value="100" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-container-high accent-brand-violet">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between">
+                <span class="font-label text-label-md text-on-surface">Saturation</span>
+                <span id="val-saturation" class="font-mono text-mono-sm text-on-primary-container tabular-nums">100%</span>
+              </div>
+              <input id="sl-saturation" type="range" min="0" max="200" value="100" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-container-high accent-brand-violet">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between">
+                <span class="font-label text-label-md text-on-surface">Blur</span>
+                <span id="val-blur" class="font-mono text-mono-sm text-on-primary-container tabular-nums">0 px</span>
+              </div>
+              <input id="sl-blur" type="range" min="0" max="10" value="0" step="0.5" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-container-high accent-brand-violet">
+            </label>
+
+            <label class="flex flex-col gap-1.5">
+              <div class="flex justify-between">
+                <span class="font-label text-label-md text-on-surface">Sharpen</span>
+                <span id="val-sharpen" class="font-mono text-mono-sm text-on-primary-container tabular-nums">0%</span>
+              </div>
+              <input id="sl-sharpen" type="range" min="0" max="100" value="0" class="h-1.5 w-full cursor-pointer appearance-none rounded-full bg-surface-container-high accent-brand-violet">
+            </label>
+
+            <div class="mt-2 flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+              <div class="grid grid-cols-2 gap-gutter-sm">
+                <button id="btn-reset" type="button" class="rounded border border-outline-variant bg-surface-container-low py-2 font-label text-label-lg text-on-surface hover:bg-surface-container-high">Reset</button>
+                <button id="btn-apply" type="button" class="rounded bg-surface-container-high py-2 font-label text-label-lg text-on-surface hover:bg-primary hover:text-on-primary">Apply Changes</button>
+              </div>
+              <button id="btn-download-filter" type="button" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex w-full items-center justify-center gap-2 rounded bg-gradient-to-r from-primary to-secondary py-2.5 text-on-primary hover:opacity-90">
+                <i data-lucide="download" class="h-4 w-4" aria-hidden="true"></i>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Download Image</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 items-center gap-2.5 rounded-md border border-outline-variant bg-surface-container-high px-4 py-3 text-on-surface shadow-2xl">
+    <i data-lucide="check-circle-2" class="h-4 w-4 text-success" aria-hidden="true"></i>
+    <span id="toast-msg" class="font-label text-label-md">Filters applied.</span>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+      const toggle = document.getElementById('sidebar-toggle');
+      const sidebar = document.getElementById('app-sidebar');
+      if (toggle && sidebar) {
+        toggle.addEventListener('click', () => {
+          sidebar.classList.toggle('hidden');
+          sidebar.classList.toggle('flex');
+        });
+      }
+
+      const img = document.getElementById('filter-preview');
+      const slB = document.getElementById('sl-brightness');
+      const slC = document.getElementById('sl-contrast');
+      const slS = document.getElementById('sl-saturation');
+      const slBl = document.getElementById('sl-blur');
+      const slSh = document.getElementById('sl-sharpen');
+      let sepiaVal = 0;
+      let grayVal = 0;
+
+      const applyVisual = () => {
+        document.getElementById('val-brightness').textContent = slB.value + '%';
+        document.getElementById('val-contrast').textContent = slC.value + '%';
+        document.getElementById('val-saturation').textContent = slS.value + '%';
+        document.getElementById('val-blur').textContent = slBl.value + ' px';
+        document.getElementById('val-sharpen').textContent = slSh.value + '%';
+        const effectiveContrast = Number(slC.value) + Number(slSh.value) * 0.25;
+        img.style.filter = `brightness(${slB.value}%) contrast(${effectiveContrast}%) saturate(${slS.value}%) blur(${slBl.value}px) grayscale(${grayVal}%) sepia(${sepiaVal}%)`;
+      };
+
+      [slB, slC, slS, slBl, slSh].forEach((el) => el.addEventListener('input', applyVisual));
+
+      document.querySelectorAll('.preset-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.preset-chip').forEach((c) => {
+            c.classList.remove('border-brand-violet', 'bg-primary-container/40', 'text-on-surface');
+            c.classList.add('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+          });
+          chip.classList.remove('border-outline-variant', 'bg-surface-container-low', 'text-on-surface-variant');
+          chip.classList.add('border-brand-violet', 'bg-primary-container/40', 'text-on-surface');
+          slB.value = chip.dataset.b;
+          slC.value = chip.dataset.c;
+          slS.value = chip.dataset.s;
+          grayVal = Number(chip.dataset.g);
+          sepiaVal = Number(chip.dataset.sep);
+          document.getElementById('active-preset-badge').textContent = chip.dataset.preset;
+          applyVisual();
+        });
+      });
+
+      document.getElementById('btn-reset').addEventListener('click', () => {
+        slB.value = 100; slC.value = 100; slS.value = 100; slBl.value = 0; slSh.value = 0;
+        grayVal = 0; sepiaVal = 0;
+        document.getElementById('active-preset-badge').textContent = 'Original';
+        applyVisual();
+      });
+
+      const showToast = (msg) => {
+        const toast = document.getElementById('toast');
+        document.getElementById('toast-msg').textContent = msg;
+        toast.classList.remove('hidden');
+        toast.classList.add('flex');
+        setTimeout(() => { toast.classList.add('hidden'); toast.classList.remove('flex'); }, 2800);
+      };
+
+      document.getElementById('btn-apply').addEventListener('click', () => showToast('Filter adjustments applied to canvas.'));
+      document.getElementById('btn-download-filter').addEventListener('click', () => showToast('Filtered image downloaded.'));
+    });
+  </script>
+
+
+</body></html>
